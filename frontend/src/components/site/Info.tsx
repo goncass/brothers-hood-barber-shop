@@ -159,11 +159,22 @@ export function Hours() {
 }
 
 export function Services() {
+  const prices: Record<string, string> = {
+    cabelo: "14€",
+    barba: "8€",
+    "barba-cabelo": "17€",
+  };
+
   return (
     <Block id="servicos" title="Serviços">
       {SERVICES.map((s) => (
-        <Row key={s.id} k={s.name} v={`${s.duration} min`} testId={`service-row-${s.id}`} />
+        <Row key={s.id} k={s.id === "cabelo" ? "Corte" : s.id === "barba-cabelo" ? "Corte + barba" : s.name} v={`${prices[s.id]} · ${s.duration} min`} testId={`service-row-${s.id}`} />
       ))}
+      <Row
+        k="Descoloração ou pintura"
+        v={<a href="#contacto" className="font-semibold underline underline-offset-4">Contactar</a>}
+        testId="service-row-color"
+      />
     </Block>
   );
 }

@@ -1,13 +1,17 @@
 from datetime import datetime, time, timedelta
+import logging
 
 from fastapi import APIRouter, HTTPException, Query
 from pymongo.errors import BulkWriteError, DuplicateKeyError
+from starlette.concurrency import run_in_threadpool
 
 from lib.db import db
 from lib import schedule as sch
+from lib.notifications import send_booking_email
 from models.booking import Appointment, AppointmentCreate, Availability, ShopConfig, Slot
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 ANY = "any"  # "Sem preferência": the first barber free for the whole service gets the booking
 
@@ -114,6 +118,18 @@ async def create_appointment(body: AppointmentCreate):
             except Exception:
                 await db.slot_locks.delete_many({"appointment_id": appt.id})
                 raise
+            try:
+                await run_in_threadpool(
+                    send_booking_email,
+                    to=appt.email,
+                    name=appt.name,
+                    date=appt.date,
+                    time=appt.time,
+                    barber=appt.barber_name,
+                    service=appt.service_name,
+                )
+            except Exception:
+                logger.exception("Booking email notification failed for %s", appt.id)
             return appt
     raise HTTPException(status_code=409, detail="Este horário acabou de ficar indisponível. Escolha outro.")
 

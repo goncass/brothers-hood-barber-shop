@@ -9,9 +9,9 @@ SLOT_MINUTES = 30
 MAX_DAYS_AHEAD = 60
 
 SERVICES = [
-    {"id": "cabelo", "name": "Cabelo", "duration": 60},
+    {"id": "cabelo", "name": "Corte", "duration": 60},
     {"id": "barba", "name": "Barba", "duration": 30},
-    {"id": "barba-cabelo", "name": "Barba + Cabelo", "duration": 60},
+    {"id": "barba-cabelo", "name": "Corte + barba", "duration": 60},
 ]
 BARBERS = [
     {"id": "pedro", "name": "Pedro"},

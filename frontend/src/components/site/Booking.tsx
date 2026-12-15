@@ -273,7 +273,7 @@ export default function Booking() {
                 className={cn(tile, "flex h-14 w-full items-center justify-between px-4 text-left", serviceId === s.id ? tileActive : tileIdle)}
               >
                 <span className="text-sm font-semibold">{s.name}</span>
-                <span className={cn("text-xs tabular-nums", serviceId === s.id ? "text-mist" : "text-stone")}>{s.duration} min</span>
+                <span className={cn("text-xs tabular-nums", serviceId === s.id ? "text-mist" : "text-stone")}>{s.price} · {s.duration} min</span>
               </button>
             ))}
           </div>

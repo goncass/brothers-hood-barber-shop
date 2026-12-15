@@ -1,5 +1,5 @@
 // Hand-written mirrors of backend/models/booking.py — keep in sync.
-export interface Service { id: string; name: string; duration: number }
+export interface Service { id: string; name: string; duration: number; price: string }
 export interface Barber { id: string; name: string }
 
 export interface ShopConfig {
@@ -54,9 +54,9 @@ export interface Me { user_id: string; role: string }
 
 // Static business data (also served by /api/config) so the homepage renders without a backend.
 export const SERVICES: Service[] = [
-  { id: "cabelo", name: "Cabelo", duration: 60 },
-  { id: "barba", name: "Barba", duration: 30 },
-  { id: "barba-cabelo", name: "Barba + Cabelo", duration: 60 },
+  { id: "cabelo", name: "Corte", price: "14€", duration: 60 },
+  { id: "barba", name: "Barba", price: "8€", duration: 30 },
+  { id: "barba-cabelo", name: "Corte + barba", price: "17€", duration: 60 },
 ];
 export const BARBERS: Barber[] = [
   { id: "pedro", name: "Pedro" },
